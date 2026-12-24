@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environment>
+    <clubName>Адаптивный шахматный клуб «Шах к успеху»</clubName>
+    <csvDir>data/csv</csvDir>
+    <serverPort>8080</serverPort>
+    <eventFormats>
+        <item>Инклюзивный турнир</item>
+        <item>Семейный шахматный турнир</item>
+        <item>Дистанционные соревнования</item>
+        <item>Мастер-класс</item>
+    </eventFormats>
+    <eventMap>
+        <entry key="101">Инклюзивный турнир</entry>
+        <entry key="102">Семейный шахматный турнир</entry>
+        <entry key="103">Дистанционные соревнования</entry>
+    </eventMap>
+</environment>

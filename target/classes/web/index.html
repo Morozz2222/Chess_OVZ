@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивный шахматный клуб «Шах к успеху»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-ice: #eef4fa;
+            --bg-mint: #eef7f1;
+            --bg-sand: #f8f6f0;
+            --bg-dark: #111315;
+            --ink-main: #15181c;
+            --ink-muted: #55606e;
+            --accent-green: #26633b;
+            --accent-green-hover: #1d4e2e;
+            --accent-blue: #2f80ed;
+            --accent-amber: #c97a16;
+            --border-soft: #e4e9f0;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-card: 0 10px 28px rgba(17, 24, 39, 0.06);
+            --shadow-hover: 0 16px 36px rgba(17, 24, 39, 0.11);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--ink-main);
+            background: var(--bg-page);
+            line-height: 1.58;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.high-contrast {
+            font-size: 17px;
+            --bg-ice: #e3eef9;
+            --bg-mint: #e2f4e9;
+            --border-soft: #64748b;
+            --ink-muted: #1e293b;
+        }
+        body.high-contrast .card,
+        body.high-contrast .panel,
+        body.high-contrast .contact-card {
+            border-width: 2px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 14px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 14px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -0.01em;
+        }
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2e7d48, #1d4e2e);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(38, 99, 59, 0.45);
+        }
+        nav {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a { color: #d6dce4; transition: color 0.2s ease; }
+        nav a:hover { color: #ffffff; }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .contrast-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .contrast-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+        .auth-pill {
+            background: var(--accent-green);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(38, 99, 59, 0.35);
+            transition: transform 0.15s ease, background 0.2s ease;
+        }
+        .auth-pill:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+
+        .logout-btn {
+            background: #1f2937;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        .logout-btn:hover { background: #111827; }
+
+        .section { padding: 72px 24px; }
+        .container { max-width: 1080px; margin: 0 auto; }
+        .bg-ice { background: var(--bg-ice); }
+        .bg-mint { background: var(--bg-mint); }
+        .bg-sand { background: var(--bg-sand); }
+        .bg-dark { background: var(--bg-dark); color: #fff; }
+
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; }
+        .center { text-align: center; }
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--accent-green);
+            background: rgba(38, 99, 59, 0.1);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .section-title { font-size: 32px; line-height: 1.2; }
+        .subtitle {
+            color: var(--ink-muted);
+            max-width: 660px;
+            margin: 14px auto 0;
+            font-size: 15px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .hero h1 { font-size: 38px; line-height: 1.16; margin-bottom: 18px; }
+        .hero p { color: var(--ink-muted); font-size: 15.5px; margin-bottom: 26px; }
+        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .hero-visual { position: relative; height: 310px; }
+        .visual-main {
+            width: 78%;
+            height: 255px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #c2a586, #5f756b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 58px;
+            box-shadow: var(--shadow-card);
+            gap: 8px;
+        }
+        .visual-caption {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            opacity: 0.92;
+        }
+        .visual-sub {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 58%;
+            height: 142px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #26633b, #163b23);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 16px 32px rgba(22, 59, 35, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .features {
+            max-width: 720px;
+            margin: 36px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .feature-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            box-shadow: 0 4px 14px rgba(17, 24, 39, 0.03);
+        }
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-ice);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+        .feature-item h3 { font-size: 16px; margin-bottom: 4px; }
+        .feature-item p { font-size: 14px; color: var(--ink-muted); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 34px; }
+        .card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .card-img {
+            height: 182px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            color: #fff;
+        }
+        .img-1 { background: linear-gradient(135deg, #7d6b5d, #b8a38e); }
+        .img-2 { background: linear-gradient(135deg, #23292e, #54616b); }
+        .img-3 { background: linear-gradient(135deg, #d4a373, #f3e2c1); color: #3d2c1e; }
+        .img-news-1 { background: linear-gradient(135deg, #564d6d, #aba4be); }
+        .img-news-2 { background: linear-gradient(135deg, #2b231b, #5e4b38); }
+        .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+        .card-tag {
+            font-size: 11px;
+            color: #d96b43;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+        .card-body h3 { font-size: 18px; margin-bottom: 8px; }
+        .card-body p { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 18px; flex: 1; }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+            text-align: center;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.96; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-blue { background: var(--accent-blue); color: #fff; }
+        .btn-green { background: var(--accent-green); color: #fff; }
+        .btn-green:hover:not(:disabled) { background: var(--accent-green-hover); }
+        .btn-white { background: #fff; color: #111; }
+        .btn-outline { background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-card);
+        }
+        .field { margin-bottom: 15px; }
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #26303d;
+            margin-bottom: 6px;
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fcfdfe;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(38, 99, 59, 0.14);
+            background: #fff;
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+        .checkbox-row input { width: 17px; height: 17px; accent-color: var(--accent-green); }
+
+        .alert {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            display: none;
+            font-weight: 500;
+        }
+        .alert.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        .workspace-banner { display: none; padding: 52px 24px; border-bottom: 2px solid #cbd5e1; }
+        .workspace-banner.active { display: block; }
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .stats-bar { display: flex; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+        .stat-box {
+            flex: 1;
+            min-width: 170px;
+            background: #f8fafc;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+        .stat-num { font-size: 26px; font-weight: 800; color: var(--accent-green); }
+        .stat-label { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+        th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
+        th { background: #f1f5f9; font-weight: 700; color: #334155; }
+
+        .ach-card {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-left: 4px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 10px rgba(17, 24, 39, 0.03);
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #fff;
+            border-radius: 18px;
+            padding: 28px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+        }
+
+        .board-wrap { display: inline-block; padding: 12px; background: #1e293b; border-radius: 12px; }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(8, 42px);
+            grid-template-rows: repeat(8, 42px);
+            border-radius: 6px;
+            overflow: hidden;
+            user-select: none;
+        }
+        .sq {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .sq:hover { filter: brightness(0.95); }
+        .sq.light { background: #f4f6f9; }
+        .sq.dark { background: #8fa1b3; }
+        .sq.highlight { box-shadow: inset 0 0 0 3px #16a34a; background: #dcfce7; }
+        .sq-coord {
+            position: absolute;
+            bottom: 2px;
+            right: 3px;
+            font-size: 9px;
+            font-weight: 700;
+            color: rgba(15, 23, 42, 0.5);
+        }
+
+        .contacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+        .contact-card {
+            background: #fff;
+            border: 1px solid #e6e2d8;
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-card);
+        }
+        .contact-card.green {
+            background: linear-gradient(145deg, #2a6e42, #1f5230);
+            color: #fff;
+            border: none;
+        }
+        .contact-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.75;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .contact-value { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+        .contact-note { font-size: 13px; opacity: 0.85; }
+
+        @media (max-width: 860px) {
+            .hero, .grid-3, .grid-2, .contacts-grid { grid-template-columns: 1fr; }
+            header { padding: 12px 18px; }
+            .hero h1 { font-size: 30px; }
+            .board { grid-template-columns: repeat(8, 36px); grid-template-rows: repeat(8, 36px); }
+            .sq { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <span class="brand-badge">♔</span>
+        <span>Адаптивный шахматный клуб «Шах к успеху»</span>
+    </div>
+    <nav>
+        <a href="#about">О нас</a>
+        <a href="#events">Мероприятия</a>
+        <a href="#registration-form">Записаться</a>
+        <a href="#portfolio">Достижения</a>
+        <a href="#feedback">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+        <button type="button" class="contrast-btn" onclick="toggleContrast()">Aa Комфорт</button>
+        <button type="button" id="headerAuthBtn" class="auth-pill" onclick="openLoginModal()">Войти в кабинет</button>
+    </div>
+</header>
+
+<!-- ОКНО АВТОРИЗАЦИИ ПО РОЛИ -->
+<div id="loginModal" class="modal-backdrop">
+    <div class="modal-box">
+        <span class="eyebrow">Разграничение доступа (RBAC)</span>
+        <h3 style="font-size:20px;margin-bottom:6px;">Вход в рабочий кабинет</h3>
+        <p style="font-size:13px;color:var(--ink-muted);margin-bottom:16px;">
+            Каждый специалист видит только свой контур данных в соответствии с 152-ФЗ.
+        </p>
+        <form id="loginForm">
+            <div class="field">
+                <label>Роль сотрудника</label>
+                <select id="loginRole">
+                    <option value="COORDINATOR">Координатор НКО (заявки и сопровождение)</option>
+                    <option value="COACH">Тренер / Судья (портфолио и достижения)</option>
+                    <option value="PSYCHOLOGIST">Клинический психолог (закрытый контур 152-ФЗ)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Ключ доступа (X-Api-Key)</label>
+                <input type="password" id="loginKey" placeholder="Введите ключ роли" required>
+            </div>
+            <div style="font-size:12px;color:#475569;background:#f8fafc;border:1px solid var(--border-soft);padding:10px;border-radius:8px;margin-bottom:14px;">
+                Координатор: <code>chess-coord-secret-2026</code><br>
+                Тренер/судья: <code>chess-coach-secret-2026</code><br>
+                Психолог: <code>chess-psych-secret-2026</code>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-green" style="flex:1;">Войти</button>
+                <button type="button" class="btn" style="background:#e2e8f0;color:#1e293b;" onclick="closeLoginModal()">Отмена</button>
+            </div>
+        </form>
+        <div id="loginAlert" class="alert"></div>
+    </div>
+</div>
+
+<!-- КАБИНЕТ КООРДИНАТОРА -->
+<section id="coordinatorCabinet" class="workspace-banner bg-ice">
+    <div class="container">
+        <div class="workspace-header">
+            <div>
+                <span class="eyebrow">Роль: Координатор НКО</span>
+                <h2 class="section-title">Кабинет координатора</h2>
+                <p style="font-size:13.5px;color:var(--ink-muted);">
+                    Сводка заявок и «Карта доступности» из <code>registrations.csv</code> (телефоны скрыты в логах).
+                </p>
+            </div>
+            <button type="button" class="logout-btn" onclick="logoutCabinet()">Выйти из кабинета</button>
+        </div>
+        <div class="panel">
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <div class="stat-num" id="statTotal">0</div>
+                    <div class="stat-label">Всего заявок в CSV</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statAccomp">0</div>
+                    <div class="stat-label">Требуют сопровождающего</div>
+                </div>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID заявки</th>
+                    <th>Мероприятие</th>
+                    <th>Особые потребности («Карта доступности»)</th>
+                    <th>Сопровождение</th>
+                    <th>Статус</th>
+                </tr>
+                </thead>
+                <tbody id="regTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- КАБИНЕТ ТРЕНЕРА / СУДЬИ -->
+<section id="coachCabinet" class="workspace-banner bg-sand">
+    <div class="container">
+        <div class="workspace-header">
+            <div>
+                <span class="eyebrow">Роль: Тренер / Судья клуба</span>
+                <h2 class="section-title">Кабинет тренера и судейской коллегии</h2>
+                <p style="font-size:13.5px;color:var(--ink-muted);">
+                    Верификация турнирных наград и когнитивного прогресса в <code>achievements.csv</code>.
+                </p>
+            </div>
+            <button type="button" class="logout-btn" onclick="logoutCabinet()">Выйти из кабинета</button>
+        </div>
+        <div class="panel" style="max-width:660px;">
+            <h3 style="font-size:18px;margin-bottom:14px;">Добавить верифицированное достижение</h3>
+            <form id="achForm">
+                <div class="field">
+                    <label>ID участника (Child ID)</label>
+                    <input type="number" id="achChildId" value="1001" required>
+                </div>
+                <div class="field">
+                    <label>Категория достижения</label>
+                    <select id="achType">
+                        <option value="Турнирная награда">Турнирная награда</option>
+                        <option value="Когнитивный прогресс">Когнитивный прогресс</option>
+                        <option value="Социальная адаптация">Социальная адаптация</option>
+                        <option value="Выполнение разряда">Выполнение разряда</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Описание результата *</label>
+                    <textarea id="achDesc" rows="2" placeholder="Например: Сыграно 5 партий без утомления, 2 место в группе Б" required></textarea>
+                </div>
+                <div class="field">
+                    <label>Уровень</label>
+                    <input type="text" id="achLevel" value="Клубная аттестация">
+                </div>
+                <div class="field">
+                    <label>Кто подтвердил</label>
+                    <input type="text" id="achVerifiedBy" value="Главный судья Александр">
+                </div>
+                <button type="submit" class="btn btn-green" style="width:100%;">Сохранить в портфолио</button>
+            </form>
+            <div id="achAlert" class="alert"></div>
+        </div>
+    </div>
+</section>
+
+<!-- КАБИНЕТ ПСИХОЛОГА -->
+<section id="psychologistCabinet" class="workspace-banner bg-mint">
+    <div class="container">
+        <div class="workspace-header">
+            <div>
+                <span class="eyebrow">Роль: Клинический психолог • 152-ФЗ</span>
+                <h2 class="section-title">Закрытый кабинет психолога</h2>
+                <p style="font-size:13.5px;color:var(--ink-muted);">
+                    Конфиденциальные наблюдения <code>PsychologistNote</code> изолированы от координаторов и тренеров.
+                </p>
+            </div>
+            <button type="button" class="logout-btn" onclick="logoutCabinet()">Выйти из кабинета</button>
+        </div>
+        <div class="grid-2" style="margin-top:0;">
+            <div class="panel">
+                <h3 style="font-size:18px;margin-bottom:14px;">Протоколы наблюдений</h3>
+                <div id="psychNotesList"></div>
+            </div>
+            <div class="panel">
+                <h3 style="font-size:18px;margin-bottom:14px;">Добавить запись по итогам занятия</h3>
+                <form id="psychForm">
+                    <div class="field">
+                        <label>ID участника</label>
+                        <input type="number" id="noteChildId" value="1001" required>
+                    </div>
+                    <div class="field">
+                        <label>Уровень эмоционального комфорта (1–10)</label>
+                        <input type="number" id="noteMood" min="1" max="10" value="9" required>
+                    </div>
+                    <div class="field">
+                        <label>Наблюдение психолога *</label>
+                        <textarea id="noteText" rows="2" placeholder="Динамика внимания и эмоционального состояния" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Рекомендации для тренера</label>
+                        <input type="text" id="noteRec" value="Сохранять тихую зону и визуальный таймер">
+                    </div>
+                    <div class="field">
+                        <label>Когнитивная динамика</label>
+                        <input type="text" id="noteCog" value="Устойчивое внимание 30+ минут">
+                    </div>
+                    <button type="submit" class="btn btn-green" style="width:100%;">Сохранить протокол</button>
+                </form>
+                <div id="psychSaveAlert" class="alert"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 1. О нас -->
+<section id="about" class="section bg-ice">
+    <div class="container hero">
+        <div>
+            <span class="eyebrow">Ростовская область • НКО «Инклюзивная синергия»</span>
+            <h1>Добро пожаловать в шахматный клуб для детей с инвалидностью</h1>
+            <p>Мы организуем занятия и турниры для детей с особенностями здоровья, помогаем им развивать внимание, память, уверенность и находить друзей в бережной атмосфере.</p>
+            <div class="hero-buttons">
+                <a href="#registration-form" class="btn btn-green">Записаться на занятие / турнир</a>
+                <a href="#portfolio" class="btn btn-blue">Достижения клуба</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="visual-main">
+                <span>♔ ♕ ♖</span>
+                <span class="visual-caption">Шах к успеху</span>
+            </div>
+            <div class="visual-sub">
+                Бережная среда, «Карта доступности» и сопровождение каждой семьи
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <p class="center subtitle">Шахматный клуб для детей с инвалидностью в Ростовской области объединяет педагогов, судей и клинических психологов.</p>
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">☆</div>
+                <div>
+                    <h3>Развитие когнитивных навыков</h3>
+                    <p>Занятия шахматами помогают детям улучшить концентрацию, память и логическое мышление в индивидуальном темпе.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <div>
+                    <h3>Поддержка социализации</h3>
+                    <p>Участие в клубных и семейных турнирах помогает детям с ОВЗ уверенно общаться со сверстниками и наставниками.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">👤</div>
+                <div>
+                    <h3>Безопасная и доброжелательная среда</h3>
+                    <p>Учитываем сенсорную нагрузку и особые потребности заранее через «Карту доступности».</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Мероприятия -->
+<section id="events" class="section bg-ice">
+    <div class="container">
+        <div class="center">
+            <span class="eyebrow">Форматы участия</span>
+            <h2 class="section-title">Наши мероприятия</h2>
+            <p class="subtitle">Проводим инклюзивные турниры, семейные встречи и дистанционные соревнования.</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-img img-1">♟</div>
+                <div class="card-body">
+                    <h3>Инклюзивный турнир</h3>
+                    <p>Регулярные очные соревнования с тихими зонами отдыха, крупными фигурами и адаптивным регламентом.</p>
+                    <button type="button" class="btn btn-green" onclick="selectEvent('Инклюзивный турнир')">Записаться</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img img-2">♚</div>
+                <div class="card-body">
+                    <h3>Семейный шахматный турнир</h3>
+                    <p>Совместные шахматные соревнования для детей с инвалидностью, родителей и тьюторов.</p>
+                    <button type="button" class="btn btn-green" onclick="selectEvent('Семейный шахматный турнир')">Записаться</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img img-3">♝</div>
+                <div class="card-body">
+                    <h3>Дистанционные соревнования</h3>
+                    <p>Онлайн-соревнования с щадящим контролем времени и методической поддержкой тренера.</p>
+                    <button type="button" class="btn btn-green" onclick="selectEvent('Дистанционные соревнования')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Публичная форма записи («Карта доступности») -->
+<section id="registration-form" class="section">
+    <div class="container" style="max-width:640px;">
+        <div class="center">
+            <span class="eyebrow">Карта доступности</span>
+            <h2 class="section-title">Запись на турнир и занятие</h2>
+            <p class="subtitle">Укажите особые условия площадки. Список заявок виден только координатору НКО в защищённом кабинете.</p>
+        </div>
+        <div class="panel" style="margin-top:28px;">
+            <form id="regForm">
+                <div class="field">
+                    <label>ФИО ребёнка *</label>
+                    <input type="text" id="childFullName" placeholder="Например: Иванов Алексей" required>
+                </div>
+                <div class="field">
+                    <label>Мероприятие</label>
+                    <select id="eventTitle">
+                        <option value="Инклюзивный турнир">Инклюзивный турнир</option>
+                        <option value="Семейный шахматный турнир">Семейный шахматный турнир</option>
+                        <option value="Дистанционные соревнования">Дистанционные соревнования</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Телефон родителя *</label>
+                    <input type="tel" id="parentPhone" placeholder="+79185878681" required>
+                </div>
+                <div class="field">
+                    <label>Особые потребности («Карта доступности»)</label>
+                    <textarea id="specialNeeds" rows="2" placeholder="Тихая зона, крупный шрифт, пандус, перерывы"></textarea>
+                </div>
+                <div class="checkbox-row">
+                    <input type="checkbox" id="needsAccompaniment">
+                    <label for="needsAccompaniment" style="margin:0;font-weight:500;">Ребёнку требуется сопровождающий</label>
+                </div>
+                <button type="submit" class="btn btn-green" style="width:100%;">Отправить заявку</button>
+            </form>
+            <div id="formAlert" class="alert"></div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Новости -->
+<section id="news" class="section bg-ice">
+    <div class="container">
+        <div class="center">
+            <span class="eyebrow">Хроника клуба</span>
+            <h2 class="section-title">Новости</h2>
+            <p class="subtitle">Актуальные объявления о наборе групп и успехах наших юных шахматистов.</p>
+        </div>
+        <div class="grid-2" style="max-width:820px;margin-left:auto;margin-right:auto;">
+            <div class="card">
+                <div class="card-img img-news-1">♞</div>
+                <div class="card-body">
+                    <h3>Новый набор детей с инвалидностью</h3>
+                    <p>Приглашаем детей с РАС, ДЦП и другими особенностями здоровья на регулярные занятия и адаптивные турниры.</p>
+                    <a href="#registration-form" class="btn btn-blue" style="width:fit-content;">Подать заявку</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img img-news-2">🏆</div>
+                <div class="card-body">
+                    <span class="card-tag">Гордимся успехами!</span>
+                    <h3>Достижения участников</h3>
+                    <p>Публикуем подтверждённые турнирные награды и личный когнитивный прогресс учеников клуба.</p>
+                    <a href="#portfolio" class="btn btn-blue" style="width:fit-content;">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Достижения участников + адаптивный шахматный тренажёр -->
+<section id="portfolio" class="section">
+    <div class="container">
+        <div class="center">
+            <span class="eyebrow">Портфолио прогресса</span>
+            <h2 class="section-title">Достижения участников</h2>
+            <p class="subtitle">Подтверждённые результаты в электронном портфолио клуба.</p>
+        </div>
+        <div id="achievementsList" style="max-width:800px;margin:32px auto 0;"></div>
+
+        <div class="grid-2" style="margin-top:44px;align-items:center;">
+            <div class="panel center">
+                <h3 style="font-size:18px;margin-bottom:14px;">Тренажёр: «Мат в 1 ход»</h3>
+                <div class="board-wrap">
+                    <div id="chessBoard" class="board"></div>
+                </div>
+                <p style="font-size:12.5px;color:var(--ink-muted);margin-top:12px;">
+                    Ход белых: выберите ферзя (♕ на h5) и кликните на клетку f7.
+                </p>
+            </div>
+            <div class="panel">
+                <span class="eyebrow">Адаптивная разминка</span>
+                <h3 style="font-size:20px;margin-bottom:8px;">Упражнение на концентрацию</h3>
+                <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">
+                    Упрощённая контрастная доска без лишнего визуального шума. После решения результат может зачесть тренер или координатор.
+                </p>
+                <div id="puzzleStatus" class="alert ok" style="display:block;">Ожидается ход белых: ♕ h5 → f7</div>
+                <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-blue" onclick="resetPuzzle()">Сбросить доску</button>
+                    <button type="button" id="savePuzzleBtn" class="btn btn-green" onclick="awardPuzzleAchievement()" disabled>Зачесть в портфолио</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Отзывы с анонимизацией -->
+<section id="feedback" class="section bg-ice">
+    <div class="container">
+        <div class="center">
+            <span class="eyebrow">Голос семей</span>
+            <h2 class="section-title">Отзывы</h2>
+            <p class="subtitle">При включении анонимности бэкенд автоматически заменяет имя автора на «Анонимный пользователь».</p>
+        </div>
+        <div class="grid-2">
+            <div class="panel">
+                <h3 style="font-size:18px;margin-bottom:14px;">Отзывы участников и семей</h3>
+                <div id="feedbackList"></div>
+            </div>
+            <div class="panel">
+                <h3 style="font-size:18px;margin-bottom:14px;">Написать отзыв</h3>
+                <form id="fbForm">
+                    <div class="field">
+                        <label>Имя</label>
+                        <input type="text" id="fbAuthor" placeholder="Ваше имя">
+                    </div>
+                    <div class="field">
+                        <label>Оценка</label>
+                        <select id="fbRating">
+                            <option value="5">5 — Отлично</option>
+                            <option value="4">4 — Хорошо</option>
+                            <option value="3">3 — Удовлетворительно</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Отзыв *</label>
+                        <textarea id="fbText" rows="3" placeholder="Поделитесь впечатлениями о занятиях и доступности площадки" required></textarea>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="fbAnon">
+                        <label for="fbAnon" style="margin:0;font-weight:500;">Опубликовать анонимно</label>
+                    </div>
+                    <button type="submit" class="btn btn-green" style="width:100%;">Отправить отзыв</button>
+                </form>
+                <div id="fbAlert" class="alert"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. Контакты -->
+<section id="contacts" class="section bg-sand">
+    <div class="container">
+        <div class="center">
+            <span class="eyebrow">Контакты</span>
+            <h2 class="section-title">Адаптивный шахматный клуб «Шах к успеху»</h2>
+            <p class="subtitle">Записывайтесь на занятия, задавайте вопросы, приходите в гости.</p>
+        </div>
+        <div class="contacts-grid">
+            <div class="contact-card green">
+                <div class="contact-label">Телефон</div>
+                <div class="contact-value">8 918 587 86 81</div>
+                <div class="contact-note">Звоните и пишите в мессенджеры</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-label">Адрес</div>
+                <div class="contact-value">г. Ростов-на-Дону</div>
+                <div class="contact-note">Точный адрес зала уточняйте по телефону</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-label">Сообщество</div>
+                <div class="contact-value">
+                    <a href="https://vk.ru/chess_club_success" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a>
+                </div>
+                <div class="contact-note">vk.ru/chess_club_success</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-dark center">
+    <div class="container">
+        <h2 style="font-size:30px;margin-bottom:10px;">Готовы сделать первый ход?</h2>
+        <p style="color:#b8c2cc;font-size:14.5px;margin-bottom:26px;">Позвоните нам или напишите в сообщество клуба ВКонтакте.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+            <a href="tel:+79185878681" class="btn btn-white">Позвонить</a>
+            <a href="https://vk.ru/chess_club_success" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Написать ВК</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    let currentRole = null;
+    let currentKey = null;
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function eventNameById(eventId) {
+        if (eventId === 101) return 'Инклюзивный турнир';
+        if (eventId === 102) return 'Семейный турнир';
+        if (eventId === 103) return 'Дистанционные соревнования';
+        return 'Мероприятие #' + escapeHtml(eventId);
+    }
+
+    function toggleContrast() {
+        document.body.classList.toggle('high-contrast');
+    }
+
+    function selectEvent(title) {
+        document.getElementById('eventTitle').value = title;
+        document.getElementById('registration-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openLoginModal(preselectRole) {
+        if (preselectRole) {
+            document.getElementById('loginRole').value = preselectRole;
+        }
+        document.getElementById('loginAlert').className = 'alert';
+        document.getElementById('loginModal').classList.add('open');
+    }
+
+    function closeLoginModal() {
+        document.getElementById('loginModal').classList.remove('open');
+    }
+
+    function hideAllCabinets() {
+        document.getElementById('coordinatorCabinet').classList.remove('active');
+        document.getElementById('coachCabinet').classList.remove('active');
+        document.getElementById('psychologistCabinet').classList.remove('active');
+    }
+
+    function logoutCabinet() {
+        currentRole = null;
+        currentKey = null;
+        hideAllCabinets();
+        document.getElementById('headerAuthBtn').textContent = 'Войти в кабинет';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const role = document.getElementById('loginRole').value;
+        const key = document.getElementById('loginKey').value.trim();
+        const alertBox = document.getElementById('loginAlert');
+        alertBox.className = 'alert';
+
+        try {
+            if (role === 'COACH') {
+                const checkResp = await fetch('/api/auth/role', {
+                    headers: { 'X-Api-Key': key }
+                });
+                const checkData = await checkResp.json();
+                if (!checkResp.ok || (checkData.role !== 'COACH' && checkData.role !== 'ADMIN')) {
+                    alertBox.className = 'alert err';
+                    alertBox.textContent = checkResp.ok
+                        ? 'Этот ключ не принадлежит роли Тренера.'
+                        : ('Ошибка входа (' + checkResp.status + '): ' + (checkData.message || 'Неверный ключ'));
+                    return;
+                }
+                currentRole = checkData.role;
+                currentKey = key;
+                closeLoginModal();
+                hideAllCabinets();
+                document.getElementById('loginKey').value = '';
+                document.getElementById('headerAuthBtn').textContent = 'Тренер (активен)';
+                document.getElementById('coachCabinet').classList.add('active');
+                document.getElementById('coachCabinet').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const endpoint = role === 'COORDINATOR' ? '/api/registrations' : '/api/psychologist-notes';
+            const resp = await fetch(endpoint, { headers: { 'X-Api-Key': key } });
+            const data = await resp.json();
+            if (!resp.ok) {
+                alertBox.className = 'alert err';
+                alertBox.textContent = 'Ошибка входа (' + resp.status + '): ' + (data.message || 'Неверный ключ');
+                return;
+            }
+
+            currentRole = role;
+            currentKey = key;
+            closeLoginModal();
+            hideAllCabinets();
+            document.getElementById('loginKey').value = '';
+
+            if (role === 'COORDINATOR') {
+                document.getElementById('headerAuthBtn').textContent = 'Координатор (активен)';
+                document.getElementById('coordinatorCabinet').classList.add('active');
+                renderCoordinatorData(data);
+                document.getElementById('coordinatorCabinet').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('headerAuthBtn').textContent = 'Психолог (активен)';
+                document.getElementById('psychologistCabinet').classList.add('active');
+                renderPsychologistData(data);
+                document.getElementById('psychologistCabinet').scrollIntoView({ behavior: 'smooth' });
+            }
+        } catch (err) {
+            alertBox.className = 'alert err';
+            alertBox.textContent = 'Ошибка соединения с сервером.';
+        }
+    });
+
+    function renderCoordinatorData(data) {
+        document.getElementById('statTotal').textContent = escapeHtml(data.totalRegistrations);
+        document.getElementById('statAccomp').textContent = escapeHtml(data.accompanimentRequiredCount);
+        const tbody = document.getElementById('regTableBody');
+        const list = data.registrations || [];
+        if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="color:#777;text-align:center;">Заявок пока нет</td></tr>';
+            return;
+        }
+        tbody.innerHTML = list.map(function (r) {
+            return '<tr>' +
+                '<td>#' + escapeHtml(r.id) + '</td>' +
+                '<td>' + eventNameById(r.eventId) + '</td>' +
+                '<td>' + escapeHtml(r.specialNeeds) + '</td>' +
+                '<td>' + (r.needsAccompaniment ? 'Да' : 'Нет') + '</td>' +
+                '<td>' + escapeHtml(r.status) + '</td>' +
+                '</tr>';
+        }).join('');
+    }
+
+    async function refreshCoordinator() {
+        if (currentRole !== 'COORDINATOR' || !currentKey) return;
+        const resp = await fetch('/api/registrations', { headers: { 'X-Api-Key': currentKey } });
+        if (resp.ok) renderCoordinatorData(await resp.json());
+    }
+
+    document.getElementById('achForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if ((currentRole !== 'COACH' && currentRole !== 'COORDINATOR' && currentRole !== 'ADMIN') || !currentKey) return;
+        const alertBox = document.getElementById('achAlert');
+        alertBox.className = 'alert';
+
+        const resp = await fetch('/api/achievements', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Api-Key': currentKey },
+            body: JSON.stringify({
+                childId: document.getElementById('achChildId').value,
+                type: document.getElementById('achType').value,
+                description: document.getElementById('achDesc').value.trim(),
+                level: document.getElementById('achLevel').value.trim(),
+                verifiedBy: document.getElementById('achVerifiedBy').value.trim()
+            })
+        });
+        const data = await resp.json();
+        alertBox.className = resp.ok ? 'alert ok' : 'alert err';
+        alertBox.textContent = data.message;
+        if (resp.ok) {
+            document.getElementById('achDesc').value = '';
+            loadAchievements();
+        }
+    });
+
+    function renderPsychologistData(data) {
+        const box = document.getElementById('psychNotesList');
+        const notes = data.notes || [];
+        if (notes.length === 0) {
+            box.innerHTML = '<p style="color:#666;font-size:13px;">Записей пока нет.</p>';
+            return;
+        }
+        box.innerHTML = notes.map(function (n) {
+            return '<div class="ach-card" style="border-left-color:#0284c7;">' +
+                '<div style="font-weight:700;font-size:14px;color:#0369a1;">Участник #' + escapeHtml(n.childId) + ' • Комфорт: ' + escapeHtml(n.moodLevel) + '/10</div>' +
+                '<div style="font-size:13.5px;margin-top:4px;">' + escapeHtml(n.noteText) + '</div>' +
+                '<div style="font-size:12px;color:#475569;margin-top:4px;">Рекомендации: ' + escapeHtml(n.recommendations) + '</div>' +
+                '<div style="font-size:12px;color:#64748b;margin-top:2px;">Когнитивный тест: ' + escapeHtml(n.cognitiveTestResults) + '</div>' +
+                '</div>';
+        }).join('');
+    }
+
+    document.getElementById('psychForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (currentRole !== 'PSYCHOLOGIST' || !currentKey) return;
+        const alertBox = document.getElementById('psychSaveAlert');
+        const resp = await fetch('/api/psychologist-notes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Api-Key': currentKey },
+            body: JSON.stringify({
+                childId: document.getElementById('noteChildId').value,
+                moodLevel: document.getElementById('noteMood').value,
+                noteText: document.getElementById('noteText').value.trim(),
+                recommendations: document.getElementById('noteRec').value.trim(),
+                cognitiveTestResults: document.getElementById('noteCog').value.trim()
+            })
+        });
+        const data = await resp.json();
+        alertBox.className = resp.ok ? 'alert ok' : 'alert err';
+        alertBox.textContent = data.message;
+        if (resp.ok) {
+            document.getElementById('noteText').value = '';
+            const updated = await fetch('/api/psychologist-notes', { headers: { 'X-Api-Key': currentKey } });
+            if (updated.ok) renderPsychologistData(await updated.json());
+        }
+    });
+
+    document.getElementById('regForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const alertBox = document.getElementById('formAlert');
+        alertBox.className = 'alert';
+        const resp = await fetch('/api/register-tournament', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                childFullName: document.getElementById('childFullName').value.trim(),
+                eventTitle: document.getElementById('eventTitle').value,
+                parentPhone: document.getElementById('parentPhone').value.trim(),
+                specialNeeds: document.getElementById('specialNeeds').value.trim(),
+                needsAccompaniment: document.getElementById('needsAccompaniment').checked
+            })
+        });
+        const data = await resp.json();
+        alertBox.className = resp.ok ? 'alert ok' : 'alert err';
+        alertBox.textContent = resp.ok
+            ? ('✓ ' + data.message + ' (№' + data.registrationId + ')')
+            : ('Ошибка: ' + data.message);
+        if (resp.ok) {
+            document.getElementById('regForm').reset();
+            refreshCoordinator();
+        }
+    });
+
+    async function loadAchievements() {
+        const resp = await fetch('/api/achievements');
+        const data = await resp.json();
+        const list = data.achievements || [];
+        document.getElementById('achievementsList').innerHTML = list.map(function (a) {
+            return '<div class="ach-card">' +
+                '<div style="font-weight:700;font-size:15px;color:#14532d;">🏆 ' + escapeHtml(a.type) + ' (Участник #' + escapeHtml(a.childId) + ')</div>' +
+                '<div style="font-size:14px;margin-top:4px;">' + escapeHtml(a.description) + '</div>' +
+                '<div style="font-size:12px;color:#64748b;margin-top:4px;">' + escapeHtml(a.level) + ' • ' + escapeHtml(a.achievementDate) + ' • ' + escapeHtml(a.verifiedBy) + '</div>' +
+                '</div>';
+        }).join('');
+    }
+
+    async function loadFeedbacks() {
+        const resp = await fetch('/api/feedbacks');
+        const data = await resp.json();
+        const list = data.feedbacks || [];
+        document.getElementById('feedbackList').innerHTML = list.map(function (f) {
+            const stars = '★'.repeat(Math.max(1, Math.min(5, Number(f.rating) || 5)));
+            return '<div class="ach-card" style="border-left-color:#c97a16;">' +
+                '<div style="font-weight:700;font-size:14px;color:#92400e;">' + escapeHtml(f.authorName) + ' • ' + stars + '</div>' +
+                '<div style="font-size:13.5px;margin-top:4px;">' + escapeHtml(f.reviewText) + '</div>' +
+                '<div style="font-size:11.5px;color:#64748b;margin-top:4px;">' + escapeHtml(f.sourcePlatform) + '</div>' +
+                '</div>';
+        }).join('');
+    }
+
+    document.getElementById('fbForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const alertBox = document.getElementById('fbAlert');
+        const resp = await fetch('/api/feedbacks', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                authorName: document.getElementById('fbAuthor').value.trim(),
+                rating: document.getElementById('fbRating').value,
+                reviewText: document.getElementById('fbText').value.trim(),
+                isAnonymous: document.getElementById('fbAnon').checked
+            })
+        });
+        const data = await resp.json();
+        alertBox.className = resp.ok ? 'alert ok' : 'alert err';
+        alertBox.textContent = data.message;
+        if (resp.ok) {
+            document.getElementById('fbForm').reset();
+            loadFeedbacks();
+        }
+    });
+
+    let selectedCell = null, solved = false, pieces = {};
+
+    function resetPuzzle() {
+        selectedCell = null;
+        solved = false;
+        pieces = { 'g8': '♚', 'c4': '♗', 'h5': '♕', 'g1': '♔' };
+        const st = document.getElementById('puzzleStatus');
+        st.className = 'alert ok';
+        st.textContent = 'Ожидается ход белых: выберите ферзя (♕ на h5) и поставьте мат на f7';
+        document.getElementById('savePuzzleBtn').disabled = true;
+        renderBoard();
+    }
+
+    function renderBoard() {
+        const board = document.getElementById('chessBoard');
+        board.innerHTML = '';
+        const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+        for (let r = 8; r >= 1; r--) {
+            for (let f = 0; f < 8; f++) {
+                const coord = files[f] + r;
+                const sq = document.createElement('div');
+                sq.className = 'sq ' + ((r + f) % 2 === 0 ? 'dark' : 'light');
+                if (selectedCell === coord) sq.classList.add('highlight');
+                sq.textContent = pieces[coord] || '';
+                const label = document.createElement('span');
+                label.className = 'sq-coord';
+                label.textContent = coord;
+                sq.appendChild(label);
+                sq.onclick = () => onSquareClick(coord);
+                board.appendChild(sq);
+            }
+        }
+    }
+
+    function onSquareClick(coord) {
+        if (solved) return;
+        if (coord === 'h5' && pieces['h5'] === '♕') {
+            selectedCell = 'h5';
+            renderBoard();
+            return;
+        }
+        if (selectedCell === 'h5') {
+            const st = document.getElementById('puzzleStatus');
+            if (coord === 'f7') {
+                delete pieces['h5'];
+                pieces['f7'] = '♕';
+                selectedCell = null;
+                solved = true;
+                renderBoard();
+                st.className = 'alert ok';
+                st.textContent = 'Мат в 1 ход (1. Qxf7#)! Нажмите «Зачесть в портфолио».';
+                document.getElementById('savePuzzleBtn').disabled = false;
+            } else {
+                st.className = 'alert err';
+                st.textContent = 'Попробуйте ещё раз: слон с c4 защищает поле f7!';
+                selectedCell = null;
+                renderBoard();
+            }
+        }
+    }
+
+    async function awardPuzzleAchievement() {
+        const st = document.getElementById('puzzleStatus');
+        if (!currentKey || (currentRole !== 'COACH' && currentRole !== 'COORDINATOR' && currentRole !== 'ADMIN')) {
+            st.className = 'alert err';
+            st.textContent = 'Верифицировать достижение может только Тренер или Координатор. Войдите в кабинет.';
+            openLoginModal('COACH');
+            return;
+        }
+        const resp = await fetch('/api/achievements', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Api-Key': currentKey },
+            body: JSON.stringify({
+                childId: 1001,
+                type: 'Когнитивный прогресс',
+                description: 'Решена задача «Мат в 1 ход (Qxf7#)» на адаптивном тренажёре',
+                level: 'Интерактивный тренажёр',
+                verifiedBy: 'Тренер клуба'
+            })
+        });
+        const data = await resp.json();
+        if (resp.ok) {
+            st.className = 'alert ok';
+            st.textContent = data.message;
+            document.getElementById('savePuzzleBtn').disabled = true;
+            loadAchievements();
+        } else {
+            st.className = 'alert err';
+            st.textContent = data.message;
+        }
+    }
+
+    loadAchievements();
+    loadFeedbacks();
+    resetPuzzle();
+</script>
+</body>
+</html>

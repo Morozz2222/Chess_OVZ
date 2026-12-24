@@ -1,0 +1,226 @@
+11.24:12.58.10 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:12.58.10 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:12.58.10 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:48 - start[0]: запуск HTTP-сервера
+11.24:12.58.10 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:48 - start[0]: запуск HTTP-сервера
+11.24:12.58.10 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:50 - start[1]: сайт и API доступны на http://localhost:8080/
+11.24:12.58.10 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:50 - start[1]: сайт и API доступны на http://localhost:8080/
+11.24:12.58.10 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:12.58.10 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:12.58.13 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:85 - handleRegisterTournament[0]: получен запрос на /api/register-tournament
+11.24:12.58.13 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:85 - handleRegisterTournament[0]: получен запрос на /api/register-tournament
+11.24:12.58.13 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:12.58.13 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:12.58.13 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.13 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.20 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.20 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.20 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.20 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.37 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.58.37 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.09 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.09 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.10 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.10 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.12 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.12 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.21 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:12.59.21 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:60 - handleIndexPage[0]: запрос главной страницы
+11.24:13.05.08 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:13.05.08 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:146 - saveAchievement[0]: сохранение достижения в CSV
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:146 - saveAchievement[0]: сохранение достижения в CSV
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:165 - saveAchievement[2]: достижение id=1 сохранено
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:165 - saveAchievement[2]: достижение id=1 сохранено
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:146 - saveAchievement[0]: сохранение достижения в CSV
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:146 - saveAchievement[0]: сохранение достижения в CSV
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:165 - saveAchievement[2]: достижение id=2 сохранено
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:165 - saveAchievement[2]: достижение id=2 сохранено
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:214 - savePsychologistNote[0]: сохранение конфиденциальной записи психолога
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:214 - savePsychologistNote[0]: сохранение конфиденциальной записи психолога
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:235 - savePsychologistNote[2]: запись психолога id=1 сохранена
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:235 - savePsychologistNote[2]: запись психолога id=1 сохранена
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:286 - saveFeedback[0]: сохранение отзыва в CSV
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:286 - saveFeedback[0]: сохранение отзыва в CSV
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:305 - saveFeedback[2]: отзыв id=1 сохранён
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:305 - saveFeedback[2]: отзыв id=1 сохранён
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.05.09 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:65 - start[1]: портал и API доступны на http://localhost:8080/
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:65 - start[1]: портал и API доступны на http://localhost:8080/
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:13.05.09 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:76 - getAllRegistrations [0]: запрос списка всех заявок
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:76 - getAllRegistrations [0]: запрос списка всех заявок
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:86 - countAccompanimentRequired [0]: подсчёт заявок с сопровождающим
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:86 - countAccompanimentRequired [0]: подсчёт заявок с сопровождающим
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.ClubEcosystemService:116 - getPsychologistNotesForRole[0]: запрос заметок для роли PSYCHOLOGIST
+11.24:13.05.12 DEBUG	ru.sfedu.chesssuccess.api.ClubEcosystemService:116 - getPsychologistNotesForRole[0]: запрос заметок для роли PSYCHOLOGIST
+11.24:13.05.13 DEBUG	ru.sfedu.chesssuccess.utils.SecurityUtils:51 - filterNoteByRole[0]: проверка доступа для роли PSYCHOLOGIST
+11.24:13.05.13 DEBUG	ru.sfedu.chesssuccess.utils.SecurityUtils:51 - filterNoteByRole[0]: проверка доступа для роли PSYCHOLOGIST
+11.24:13.05.13 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.13 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.13 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.05.13 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:33 - fromJson [0]: десериализация JSON в класс TournamentRegistrationRequest
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:33 - fromJson [0]: десериализация JSON в класс TournamentRegistrationRequest
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:120 - handleRegisterTournament[0]: заявка от child=Ченцов И***, phone=8909***7689
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:120 - handleRegisterTournament[0]: заявка от child=Ченцов И***, phone=8909***7689
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:35 - createRegistration [0]: старт обработки заявки с сайта
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:35 - createRegistration [0]: старт обработки заявки с сайта
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:72 - saveRegistration[0]: сохранение заявки в CSV
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:72 - saveRegistration[0]: сохранение заявки в CSV
+11.24:13.06.50 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:91 - saveRegistration[2]: заявка id=1 сохранена
+11.24:13.06.50 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:91 - saveRegistration[2]: заявка id=1 сохранена
+11.24:13.06.50 INFO 	ru.sfedu.chesssuccess.api.TournamentRegistrationService:66 - createRegistration [4]: заявка создана и сохранена, id=1, needsAccompaniment=false
+11.24:13.06.50 INFO 	ru.sfedu.chesssuccess.api.TournamentRegistrationService:66 - createRegistration [4]: заявка создана и сохранена, id=1, needsAccompaniment=false
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:76 - getAllRegistrations [0]: запрос списка всех заявок
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:76 - getAllRegistrations [0]: запрос списка всех заявок
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:86 - countAccompanimentRequired [0]: подсчёт заявок с сопровождающим
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:86 - countAccompanimentRequired [0]: подсчёт заявок с сопровождающим
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:101 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.06.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:33 - fromJson [0]: десериализация JSON в класс Map
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:33 - fromJson [0]: десериализация JSON в класс Map
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.api.ClubEcosystemService:42 - addAchievement[0]: добавление достижения в портфолио
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.api.ClubEcosystemService:42 - addAchievement[0]: добавление достижения в портфолио
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:146 - saveAchievement[0]: сохранение достижения в CSV
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:146 - saveAchievement[0]: сохранение достижения в CSV
+11.24:13.07.38 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:165 - saveAchievement[2]: достижение id=10 сохранено
+11.24:13.07.38 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:165 - saveAchievement[2]: достижение id=10 сохранено
+11.24:13.07.38 INFO 	ru.sfedu.chesssuccess.api.ClubEcosystemService:61 - addAchievement[2]: достижение добавлено, id=10
+11.24:13.07.38 INFO 	ru.sfedu.chesssuccess.api.ClubEcosystemService:61 - addAchievement[2]: достижение добавлено, id=10
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.07.38 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.10.48 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:13.10.48 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:13.10.48 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.10.48 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.10.48 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:65 - start[1]: портал и API доступны на http://localhost:8080/
+11.24:13.10.48 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:65 - start[1]: портал и API доступны на http://localhost:8080/
+11.24:13.10.48 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:13.10.48 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:13.10.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.10.50 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.10.54 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.10.54 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.10.54 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.10.54 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.19 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:13.15.19 DEBUG	ru.sfedu.chesssuccess.Main:16 - main [0]: старт приложения
+11.24:13.15.20 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.15.20 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.15.20 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:65 - start[1]: портал и API доступны на http://localhost:8080/
+11.24:13.15.20 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:65 - start[1]: портал и API доступны на http://localhost:8080/
+11.24:13.15.20 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:13.15.20 INFO 	ru.sfedu.chesssuccess.Main:22 - main [1]: ожидаем запросы на http://localhost:8080/api/register-tournament
+11.24:13.15.22 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.22 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.22 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.22 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.56 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.56 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.56 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.15.56 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.16.31 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.16.31 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.16.31 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.16.31 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:48 - toJson [0]: сериализация объекта в JSON
+11.24:13.49.55 DEBUG	ru.sfedu.chesssuccess.Main:19 - main[0]: инициализация системы «Шах к успеху»
+11.24:13.49.55 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.49.55 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:61 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.49.55 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[1]: портал и API доступны на http://localhost:8080
+11.24:13.49.55 INFO 	ru.sfedu.chesssuccess.Main:33 - main[1]: система готова к работе. Откройте http://localhost:8080/
+11.24:13.50.00 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+11.24:13.50.00 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+11.24:13.50.40 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:102 - getAllRegistrations[0]: получение списка всех заявок
+11.24:13.50.40 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.50.40 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:110 - countAccompanimentRequired[0]: подсчёт заявок с сопровождением
+11.24:13.50.40 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.50.40 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+11.24:13.56.23 INFO 	ru.sfedu.chesssuccess.Main:28 - shutdownHook: корректная остановка сервера
+11.24:13.56.23 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:67 - stop[0]: остановка HTTP-сервера
+11.24:13.56.23 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:69 - stop[1]: сервер остановлен
+11.24:13.57.55 DEBUG	ru.sfedu.chesssuccess.Main:19 - main[0]: инициализация системы «Шах к успеху»
+11.24:13.57.55 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+11.24:13.57.55 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:61 - start[0]: запуск HTTP-сервера экосистемы
+11.24:13.57.55 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[1]: портал и API доступны на http://localhost:8080
+11.24:13.57.55 INFO 	ru.sfedu.chesssuccess.Main:33 - main[1]: система готова к работе. Откройте http://localhost:8080/
+11.24:13.57.56 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+11.24:13.57.56 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+11.24:13.59.40 INFO 	ru.sfedu.chesssuccess.Main:28 - shutdownHook: корректная остановка сервера
+11.24:13.59.40 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:67 - stop[0]: остановка HTTP-сервера
+11.24:13.59.40 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:69 - stop[1]: сервер остановлен
+12.04:08.50.10 DEBUG	ru.sfedu.chesssuccess.Main:19 - main[0]: инициализация системы «Шах к успеху»
+12.04:08.50.10 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:08.50.10 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:61 - start[0]: запуск HTTP-сервера экосистемы
+12.04:08.50.10 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[1]: портал и API доступны на http://localhost:8080
+12.04:08.50.10 INFO 	ru.sfedu.chesssuccess.Main:33 - main[1]: система готова к работе. Откройте http://localhost:8080/
+12.04:08.50.24 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:08.50.24 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:08.50.46 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:26 - fromJson[0]: разбор JSON в класс TournamentRegistrationRequest
+12.04:08.50.46 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:147 - handleRegisterTournament[0]: заявка от child=Ченцов И***, phone=8909***7689
+12.04:08.50.46 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:52 - createRegistration[0]: старт обработки заявки, childId=1004, eventId=101
+12.04:08.50.46 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:08.50.46 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:75 - saveRegistration[0]: сохранение заявки в CSV
+12.04:08.50.46 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:94 - saveRegistration[2]: заявка id=2 сохранена в CSV
+12.04:08.50.46 INFO 	ru.sfedu.chesssuccess.api.TournamentRegistrationService:89 - createRegistration[5]: заявка сохранена, id=2, needsAccompaniment=false
+12.04:08.50.46 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:08.50.52 INFO 	ru.sfedu.chesssuccess.Main:28 - shutdownHook: корректная остановка сервера
+12.04:08.50.52 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:67 - stop[0]: остановка HTTP-сервера
+12.04:08.50.52 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:69 - stop[1]: сервер остановлен
+12.04:10.37.31 DEBUG	ru.sfedu.chesssuccess.Main:19 - main[0]: инициализация системы «Шах к успеху»
+12.04:10.37.32 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:10.37.32 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:61 - start[0]: запуск HTTP-сервера экосистемы
+12.04:10.37.32 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[1]: портал и API доступны на http://localhost:8080
+12.04:10.37.32 INFO 	ru.sfedu.chesssuccess.Main:33 - main[1]: система готова к работе. Откройте http://localhost:8080/
+12.04:10.37.45 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:10.37.45 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:10.37.45 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:10.37.45 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:10.46.24 INFO 	ru.sfedu.chesssuccess.Main:28 - shutdownHook: корректная остановка сервера
+12.04:10.46.24 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:67 - stop[0]: остановка HTTP-сервера
+12.04:10.46.24 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:69 - stop[1]: сервер остановлен
+12.04:13.46.38 DEBUG	ru.sfedu.chesssuccess.Main:19 - main[0]: инициализация системы «Шах к успеху»
+12.04:13.46.38 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:13.46.38 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:61 - start[0]: запуск HTTP-сервера экосистемы
+12.04:13.46.38 INFO 	ru.sfedu.chesssuccess.api.TildaWebhookServer:63 - start[1]: портал и API доступны на http://localhost:8080
+12.04:13.46.38 INFO 	ru.sfedu.chesssuccess.Main:33 - main[1]: система готова к работе. Откройте http://localhost:8080/
+12.04:13.46.59 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:13.47.00 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:18.00.59 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:26 - fromJson[0]: разбор JSON в класс TournamentRegistrationRequest
+12.04:18.01.02 DEBUG	ru.sfedu.chesssuccess.api.TildaWebhookServer:147 - handleRegisterTournament[0]: заявка от child=Морозов Г***, phone=+790***2599
+12.04:18.01.02 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:52 - createRegistration[0]: старт обработки заявки, childId=1005, eventId=101
+12.04:18.01.02 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:18.01.03 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:75 - saveRegistration[0]: сохранение заявки в CSV
+12.04:18.01.03 INFO 	ru.sfedu.chesssuccess.api.DataProviderCsv:94 - saveRegistration[2]: заявка id=3 сохранена в CSV
+12.04:18.01.03 INFO 	ru.sfedu.chesssuccess.api.TournamentRegistrationService:89 - createRegistration[5]: заявка сохранена, id=3, needsAccompaniment=false
+12.04:18.01.03 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:18.03.23 ERROR	ru.sfedu.chesssuccess.api.TildaWebhookServer:192 - handleGetRegistrations[0]: отказ доступа для роли PSYCHOLOGIST
+12.04:18.03.23 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:18.03.28 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:18.03.32 DEBUG	ru.sfedu.chesssuccess.api.ClubEcosystemService:146 - getPsychologistNotesForRole[0]: запрос заметок для роли PSYCHOLOGIST
+12.04:18.03.33 DEBUG	ru.sfedu.chesssuccess.utils.SecurityUtils:65 - filterNoteByRole[0]: проверка доступа для роли PSYCHOLOGIST
+12.04:18.03.33 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:18.04.24 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON
+12.04:18.04.48 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:102 - getAllRegistrations[0]: получение списка всех заявок
+12.04:18.04.48 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:18.04.48 DEBUG	ru.sfedu.chesssuccess.api.TournamentRegistrationService:110 - countAccompanimentRequired[0]: подсчёт заявок с сопровождением
+12.04:18.04.48 DEBUG	ru.sfedu.chesssuccess.api.DataProviderCsv:104 - findAllRegistrations[0]: чтение заявок из CSV
+12.04:18.04.48 DEBUG	ru.sfedu.chesssuccess.utils.JsonUtils:43 - toJson[0]: сериализация объекта в JSON

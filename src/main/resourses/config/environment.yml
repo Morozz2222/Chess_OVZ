@@ -1,0 +1,12 @@
+ru.sfedu.chesssuccess.club.name: Адаптивный шахматный клуб «Шах к успеху»
+ru.sfedu.chesssuccess.csv.dir: data/csv
+ru.sfedu.chesssuccess.server.port: 8080
+ru.sfedu.chesssuccess.event.formats:
+  - Инклюзивный турнир
+  - Семейный шахматный турнир
+  - Дистанционные соревнования
+  - Мастер-класс
+ru.sfedu.chesssuccess.event.map:
+  101: Инклюзивный турнир
+  102: Семейный шахматный турнир
+  103: Дистанционные соревнования
