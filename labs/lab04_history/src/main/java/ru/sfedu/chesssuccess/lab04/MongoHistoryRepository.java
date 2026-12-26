@@ -2,6 +2,7 @@ package ru.sfedu.chesssuccess.lab04;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.OpenOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
@@ -28,11 +29,16 @@ public class MongoHistoryRepository {
             if (fallbackFile.getParent() != null) {
                 Files.createDirectories(fallbackFile.getParent());
             }
+            String safeEntity = entity == null ? "" : entity.replace("\"", "'");
+            String safeAction = action == null ? "" : action.replace("\"", "'");
             String safeDetails = details == null ? "" : details.replace("\"", "'");
-            String mode = (mongoUri != null && !mongoUri.isBlank()) ? "mongo-configured-fallback" : "local-jsonl";
+            String mode = (mongoUri != null && !mongoUri.isBlank())
+                    ? "mongo-uri-configured-local-fallback"
+                    : "local-jsonl";
+
             String line = String.format(
                     "{\"ts\":\"%s\",\"entity\":\"%s\",\"action\":\"%s\",\"details\":\"%s\",\"mode\":\"%s\"}%n",
-                    Instant.now().toString(), entity, action, safeDetails, mode
+                    Instant.now().toString(), safeEntity, safeAction, safeDetails, mode
             );
             OpenOption option = Files.exists(fallbackFile)
                     ? StandardOpenOption.APPEND

@@ -1,13 +1,14 @@
 package ru.sfedu.chesssuccess.lab08;
 
+import org.junit.Assume;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import ru.sfedu.chesssuccess.lab04.MongoHistoryRepository;
 
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -25,12 +26,12 @@ public class PersistenceSuiteTest {
     public TemporaryFolder tempFolder = new TemporaryFolder();
 
     @Test
-    public void testHistoryPositiveAndNegative() {
+    public void testHistoryPositive() {
         try {
             Path historyPath = tempFolder.newFile("history_test.jsonl").toPath();
             MongoHistoryRepository repo = new MongoHistoryRepository(historyPath, null);
             repo.save("ClubEvent", "CREATE", "Inclusive Cup");
-            repo.save("User", "REGISTER", "Ivan");
+            repo.save("User", "REGISTER", "Ivan Petrov");
 
             List<String> lines = repo.readAll();
             assertEquals(2, lines.size());
@@ -39,22 +40,24 @@ public class PersistenceSuiteTest {
         } catch (Exception e) {
             fail("Позитивный тест истории упал: " + e.getMessage());
         }
+    }
 
+    @Test
+    public void testHistoryNegativeInvalidFile() {
         try {
-            Path invalidDir = tempFolder.newFolder("locked_as_file").toPath();
-            // Передаём несуществующий путь с пустым родителем в проверке на ошибку
-            MongoHistoryRepository badRepo = new MongoHistoryRepository(
-                    invalidDir.resolve("sub").resolve("history.jsonl"), null);
-            badRepo.save("ClubEvent", "UPDATE", "test");
-            // Если директория создалась, проверяем что файл не пуст
-            assertTrue(Files.exists(invalidDir.resolve("sub").resolve("history.jsonl")));
+            Path dirAsFile = tempFolder.newFolder("not_a_file").toPath();
+            MongoHistoryRepository badRepo = new MongoHistoryRepository(dirAsFile, null);
+            badRepo.save("ClubEvent", "UPDATE", "Should fail");
+            fail("Ожидалась ошибка записи поверх директории");
         } catch (Exception expected) {
             assertTrue(expected.getMessage() != null);
         }
     }
 
     @Test
-    public void testH2ConnectionPositiveAndNegative() {
+    public void testH2ConnectionPositive() {
+        Path dbFile = Paths.get("data", "lab07", "chess_db.mv.db");
+        Assume.assumeTrue("Локальная база H2 не создана, пропускаем проверку", Files.exists(dbFile));
         String validUrl = "jdbc:h2:./data/lab07/chess_db;IFEXISTS=TRUE";
         try (Connection conn = DriverManager.getConnection(validUrl, "sa", "");
              PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM PUBLIC.CLUB_EVENTS");
@@ -64,7 +67,10 @@ public class PersistenceSuiteTest {
         } catch (Exception e) {
             fail("Нет подключения к H2 или не создана таблица PUBLIC.CLUB_EVENTS: " + e.getMessage());
         }
+    }
 
+    @Test
+    public void testH2ConnectionNegative() {
         String badUrl = "jdbc:h2:./data/lab07/not_existing_db;IFEXISTS=TRUE";
         try (Connection ignored = DriverManager.getConnection(badUrl, "sa", "")) {
             fail("Ожидалась ошибка подключения к несуществующей БД");

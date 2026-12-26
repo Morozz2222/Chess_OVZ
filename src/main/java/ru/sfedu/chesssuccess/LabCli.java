@@ -11,6 +11,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Scanner;
 
@@ -117,8 +118,10 @@ public class LabCli {
             if (HISTORY_FILE.getParent() != null) {
                 Files.createDirectories(HISTORY_FILE.getParent());
             }
-            String line = "{\"entity\":\"ClubEvent\",\"action\":\"DEMO\",\"details\":\"Inclusive Cup\",\"mode\":\"local-jsonl\"}"
-                    + System.lineSeparator();
+            String line = String.format(
+                    "{\"ts\":\"%s\",\"entity\":\"ClubEvent\",\"action\":\"DEMO\",\"details\":\"Inclusive Cup\",\"mode\":\"local-jsonl\"}%n",
+                    Instant.now().toString()
+            );
             Files.write(HISTORY_FILE, line.getBytes(StandardCharsets.UTF_8),
                     Files.exists(HISTORY_FILE) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE);
             System.out.println("Добавил строку в " + HISTORY_FILE);
@@ -173,7 +176,7 @@ public class LabCli {
             printEvents(conn);
             printUsers(conn);
         } catch (SQLException e) {
-            System.out.println("Ошибка чтения H2 (возможно, база открыта в DBeaver или не прогнан seed): " + e.getMessage());
+            System.out.println("Ошибка чтения H2 (возможно, база открыта в DBeaver или не создана таблица): " + e.getMessage());
         }
     }
 
