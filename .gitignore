@@ -3,6 +3,15 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+target/
+.idea/
+.gigaide/
+*.iml
+logs/
+*.mv.db
+*.trace.db
+
+
 ### Eclipse ###
 .apt_generated
 .classpath

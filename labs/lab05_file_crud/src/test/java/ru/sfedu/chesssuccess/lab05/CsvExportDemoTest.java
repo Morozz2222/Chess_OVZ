@@ -30,8 +30,8 @@ public class CsvExportDemoTest {
             Path usersFile = dir.resolve("users_demo.csv");
             String usersCsv = String.join(System.lineSeparator(),
                     "id,name,role",
-                    "1,Ivan,Player",
-                    "2,Anna,Coach"
+                    "1,Ivan Petrov,Player",
+                    "2,Anna Smirnova,Coach"
             ) + System.lineSeparator();
             Files.write(usersFile, usersCsv.getBytes(StandardCharsets.UTF_8));
 
