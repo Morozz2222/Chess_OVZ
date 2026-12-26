@@ -1,77 +1,62 @@
 package ru.sfedu.chesssuccess.lab04;
 
-import org.apache.log4j.Logger;
-
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.OpenOption;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
-import java.util.ArrayList;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collectors;
 
-// Репозиторий истории: держит индекс в памяти и дублирует записи в JSONL-файл для наглядной проверки
-public class MongoHistoryRepository implements HistoryRepository {
+public class MongoHistoryRepository {
 
-    private static final Logger log = Logger.getLogger(MongoHistoryRepository.class);
-    private final Map<String, HistoryContent> storage = new ConcurrentHashMap<>();
-    private final String connectionUri;
-    private final Path exportFile;
+    private final Path fallbackFile;
+    private final String mongoUri;
 
-    public MongoHistoryRepository(String connectionUri) {
-        this(connectionUri, Path.of("logs/history_content.jsonl"));
+    public MongoHistoryRepository() {
+        this(Paths.get("logs", "history_content.jsonl"), System.getenv("MONGO_URI"));
     }
 
-    public MongoHistoryRepository(String connectionUri, Path exportFile) {
-        this.connectionUri = connectionUri;
-        this.exportFile = exportFile;
-        log.debug("MongoHistoryRepository init uri=" + connectionUri + " export=" + exportFile);
+    public MongoHistoryRepository(Path fallbackFile, String mongoUri) {
+        this.fallbackFile = fallbackFile;
+        this.mongoUri = mongoUri;
     }
 
-    @Override
-    public void save(HistoryContent record) {
-        if (record == null || record.getId() == null) {
-            return;
-        }
-        storage.put(record.getId(), record);
-        appendJsonSnapshot(record);
-        log.info("Saved history record id=" + record.getId() + " class=" + record.getClassName());
-    }
-
-    private void appendJsonSnapshot(HistoryContent record) {
+    public void save(String entity, String action, String details) {
         try {
-            if (exportFile.getParent() != null) {
-                Files.createDirectories(exportFile.getParent());
+            if (fallbackFile.getParent() != null) {
+                Files.createDirectories(fallbackFile.getParent());
             }
-            String line = HistoryConverter.toJsonLine(record) + System.lineSeparator();
-            Files.writeString(
-                    exportFile,
-                    line,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
+            String safeEntity = entity == null ? "" : entity.replace("\"", "'");
+            String safeAction = action == null ? "" : action.replace("\"", "'");
+            String safeDetails = details == null ? "" : details.replace("\"", "'");
+            String mode = (mongoUri != null && !mongoUri.isBlank())
+                    ? "mongo-uri-configured-local-fallback"
+                    : "local-jsonl";
+
+            String line = String.format(
+                    "{\"ts\":\"%s\",\"entity\":\"%s\",\"action\":\"%s\",\"details\":\"%s\",\"mode\":\"%s\"}%n",
+                    Instant.now().toString(), safeEntity, safeAction, safeDetails, mode
             );
+            OpenOption option = Files.exists(fallbackFile)
+                    ? StandardOpenOption.APPEND
+                    : StandardOpenOption.CREATE;
+            Files.write(fallbackFile, line.getBytes(StandardCharsets.UTF_8), option);
         } catch (Exception e) {
-            log.error("appendJsonSnapshot failed for file=" + exportFile, e);
+            throw new IllegalStateException("Ошибка сохранения истории: " + e.getMessage(), e);
         }
     }
 
-    @Override
-    public Optional<HistoryContent> findById(String id) {
-        return Optional.ofNullable(storage.get(id));
-    }
-
-    @Override
-    public List<HistoryContent> findByClassName(String className) {
-        if (className == null) {
+    public List<String> readAll() {
+        try {
+            if (!Files.exists(fallbackFile)) {
+                return Collections.emptyList();
+            }
+            return Files.readAllLines(fallbackFile, StandardCharsets.UTF_8);
+        } catch (Exception e) {
             return Collections.emptyList();
         }
-        return storage.values().stream()
-                .filter(item -> className.equals(item.getClassName()))
-                .collect(Collectors.toCollection(ArrayList::new));
     }
 }
